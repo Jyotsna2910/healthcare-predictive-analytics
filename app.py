@@ -1,14 +1,26 @@
 import streamlit as st
-import pickle
 import pandas as pd
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
 
-# Load models
-with open("diabetes_model.pkl", "rb") as f:
-    diabetes_model = pickle.load(f)
+# Train Diabetes Model
+df1 = pd.read_csv("diabetes.csv")
+X1 = df1.drop("Outcome", axis=1)
+y1 = df1["Outcome"]
+X1_train, X1_test, y1_train, y1_test = train_test_split(
+    X1, y1, test_size=0.2, random_state=42)
+diabetes_model = SVC(kernel="rbf", probability=True)
+diabetes_model.fit(X1_train, y1_train)
 
-with open("heart_model.pkl", "rb") as f:
-    heart_model = pickle.load(f)
-
+# Train Heart Disease Model
+df2 = pd.read_csv("heart.csv")
+X2 = df2.drop("condition", axis=1)
+y2 = df2["condition"]
+X2_train, X2_test, y2_train, y2_test = train_test_split(
+    X2, y2, test_size=0.2, random_state=42)
+heart_model = DecisionTreeClassifier(random_state=42)
+heart_model.fit(X2_train, y2_train)
 # ----------------------------------------
 # PAGE CONFIG
 # ----------------------------------------
